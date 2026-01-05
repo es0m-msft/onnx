@@ -4188,16 +4188,16 @@ ONNX_OPERATOR_SET_SCHEMA(
             OpSchema::NonDifferentiable)
         .TypeConstraint(
             "T1",
-            {"tensor(int8)", "tensor(uint8)"},
-            "Constrain input a and its zero point data type to 8-bit integer tensor.")
+            {"tensor(int8)", "tensor(uint8)", "tensor(uint16)"},
+            "Constrain input a and its zero point data type to 8-bit or 16-bit integer tensor.")
         .TypeConstraint(
             "T2",
-            {"tensor(int8)", "tensor(uint8)"},
-            "Constrain input b and its zero point data type to 8-bit integer tensor.")
+            {"tensor(int8)", "tensor(uint8)", "tensor(uint16)"},
+            "Constrain input b and its zero point data type to 8-bit or 16-bit integer tensor.")
         .TypeConstraint(
             "T3",
-            {"tensor(int8)", "tensor(uint8)"},
-            "Constrain output y and its zero point data type to 8-bit integer tensor.")
+            {"tensor(int8)", "tensor(uint8)", "tensor(uint16)"},
+            "Constrain output y and its zero point data type to 8-bit or 16-bit integer tensor.")
         .TypeAndShapeInferenceFunction(defs::math::utils::QLinearMatMulShapeInference));
 
 } // namespace ONNX_NAMESPACE
